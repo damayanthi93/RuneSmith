@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="RuneSmith generates unique fantasy quests for tabletop game masters."
+    />
+    <title>RuneSmith – Fantasy Quest Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="ambient-glow ambient-glow--one"></div>
+    <div class="ambient-glow ambient-glow--two"></div>
+
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true">R</div>
+      <div>
+        <p class="eyebrow">Fantasy Quest Generator</p>
+        <h1>RuneSmith</h1>
+        <p class="tagline">Forge Your Next Legendary Adventure</p>
+      </div>
+      <div class="rune-divider" aria-hidden="true">✦ ᚱ ᚨ ᚾ ᛖ ᛋ ✦</div>
+    </header>
+
+    <main>
+      <section class="generator-panel" aria-labelledby="generator-heading">
+        <div class="section-heading">
+          <span class="section-number">I</span>
+          <div>
+            <p class="eyebrow">Commission a New Tale</p>
+            <h2 id="generator-heading">Choose Your Adventure</h2>
+          </div>
+        </div>
+
+        <form id="quest-form" novalidate>
+          <div class="field">
+            <label for="theme">Story Theme</label>
+            <select id="theme" name="theme" required>
+              <option value="forest">Forest</option>
+              <option value="heist">Heist</option>
+              <option value="dragon">Dragon</option>
+              <option value="dungeon">Dungeon</option>
+              <option value="mystery">Mystery</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="difficulty">Difficulty Level</label>
+            <select id="difficulty" name="difficulty" required>
+              <option value="1">Level 1 — Novice</option>
+              <option value="2">Level 2 — Seasoned</option>
+              <option value="3" selected>Level 3 — Veteran</option>
+              <option value="4">Level 4 — Elite</option>
+              <option value="5">Level 5 — Legendary</option>
+            </select>
+          </div>
+
+          <button id="generate-button" type="submit">
+            <span class="button-icon" aria-hidden="true">✦</span>
+            <span class="button-text">Generate Quest</span>
+          </button>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="quest-card" class="quest-card" aria-labelledby="quest-title">
+        <div class="quest-card__header">
+          <div>
+            <p class="eyebrow">Your Quest</p>
+            <h2 id="quest-title">The Adventure Awaits</h2>
+          </div>
+          <div class="quest-badges">
+            <span id="quest-theme" class="badge">Theme</span>
+            <span id="quest-difficulty" class="badge badge--gold">Level —</span>
+          </div>
+        </div>
+
+        <p id="quest-description" class="quest-description">
+          Choose a theme and difficulty, then forge a quest to begin your next
+          legendary adventure.
+        </p>
+
+        <div class="quest-details">
+          <article>
+            <span class="detail-icon" aria-hidden="true">◎</span>
+            <h3>Objective</h3>
+            <p id="quest-objective">Your objective will appear here.</p>
+          </article>
+          <article>
+            <span class="detail-icon" aria-hidden="true">⚔</span>
+            <h3>Challenge</h3>
+            <p id="quest-challenge">Your challenge will appear here.</p>
+          </article>
+          <article>
+            <span class="detail-icon" aria-hidden="true">◆</span>
+            <h3>Reward</h3>
+            <p id="quest-reward">Your reward will appear here.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="recent-panel" aria-labelledby="recent-heading">
+        <div class="section-heading">
+          <span class="section-number">II</span>
+          <div>
+            <p class="eyebrow">Quest Chronicle</p>
+            <h2 id="recent-heading">Recent Quests</h2>
+          </div>
+        </div>
+        <div id="recent-list" class="recent-list">
+          <p class="empty-state">No quests have been forged yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>✦</span>
+      <p>RuneSmith · Crafted for Game Masters</p>
+      <span>✦</span>
+    </footer>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
